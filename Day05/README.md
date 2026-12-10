@@ -1,214 +1,184 @@
-# Day 05 — Do Fashion Shows Actually Make Designers Money?
+# Day 05: Do Fashion Shows Actually Make Designers Money?
 
-**30-Day Data Analytics Challenge | SQL Server + Power BI**  
-**Author: Oyenuga Toluwalase Elijah**
+**30-Day Data Analytics Challenge · SQL Server + Power BI**
 
----
 
-## 👀 The Question
 
-For Day 5 of my 30-Day Data Analytics Challenge, I wanted to explore a question that came to mind while looking at the fashion industry:
+![Business Story](images/page1_business_story.png)
 
-> **Do expensive fashion shows actually translate into better business performance?**
 
-Fashion shows can cost millions of dollars to produce, so I wanted to see what the numbers looked like when I compared brands that participate in runway shows with brands that don't.
 
-This wasn't about trying to prove that fashion shows are either "good" or "bad."
 
-I mainly wanted to explore whether there was any noticeable relationship between runway participation, revenue growth, and brand performance.
 
----
+![Retail Story](images/page2_retail_story.png)
 
-## 📊 Datasets I Used
 
-I worked with three main datasets:
 
-| Dataset | Source | Rows | What I Used It For |
-|---|---|---:|---|
-| `Fashion_company_data_set.tsv` | Kaggle | 156 | Revenue data for 13 brands from 2012–2023 |
-| `fashion_boutique_dataset.csv` | Kaggle | 2,176 | Product-level information such as prices, markdowns, returns and ratings |
-| `fashion_show_benchmarks` | Manually added | 13 | Runway participation and industry benchmark information |
+## The question behind this project
 
-The company dataset gave me the main revenue story, while the boutique dataset gave me additional retail/product-level information to explore.
+A fashion runway show can cost between $1M and $4M, yet it may last only about 15 minutes. On top of that, many of the clothes displayed never make it to the shops.
 
----
+So I wanted to look into something: **Do fashion brands that organise runway shows actually perform better financially than brands that don't?**
 
-## 🛠️ Tools I Used
+I used company revenue data, fashion show estimates and retail data to explore the question. I also wanted to see whether there was a noticeable difference between luxury, premium and other fashion brands.
 
-- **SQL Server** — importing, cleaning, transforming and analysing the data
-- **Power BI** — building the dashboard and visualising the results
+## What I found
 
----
+After working through the data, a few things caught my attention.
 
-## 🧹 Some Data Cleaning Challenges
+### 1. Having a runway show doesn't automatically mean faster growth
 
-One of the things I noticed while working on this project was that the data wasn't immediately ready for analysis.
+When I compared the average year-over-year revenue growth between 2013 and 2023, the results were quite close.
 
-I had to deal with a few issues before I could start answering the actual business questions.
+- Runway brands: 7.16%
+- No-show brands: 7.53%
 
-| Problem I Found | What I Did |
-|---|---|
-| Commas inside `company_regions` were causing import problems | Saved the file as TSV and used `FIELDTERMINATOR = '\t'` |
-| Some accented characters such as `é` and `ñ` weren't displaying correctly | Used `CODEPAGE = '65001'` during import |
-| `annual_revenue` contained carriage returns (`\r`) | Removed them using `REPLACE()` before converting the column |
-| `return_reason` contained `\r` values | Replaced those values with `NULL` |
-| Some missing values were stored as the text `'NULL'` | Used `NULLIF()` before casting |
-| Nike's 2012 store count looked inconsistent with the other years | Investigated it and corrected the value after identifying a data-definition issue |
-| YSL's country value used `" in "` instead of a comma | Cleaned the value before splitting the location |
-| `total_revenue` stayed the same across multiple yearly rows | Treated it as `peak_reported_revenue` and used `annual_revenue` for yearly analysis |
+I initially wanted to see a clear difference, but the numbers didn't show that. Brands without runway shows actually had a slightly higher average growth rate.
 
-These issues were actually one of the useful parts of the project for me because they reminded me that **data analysis doesn't start with making charts.**
+### 2. The type of fashion brand seems to matter more
 
-A lot of the work happens before that.
+Looking at the different brand categories gave me another perspective.
 
----
+- Luxury runway brands recorded an average growth of 10.3%.
+- Athleisure brands without runway shows averaged 10.5%.
+- Within the premium category, runway brands averaged 2.5%, while no-show brands averaged 3.4%.
 
-## 🗂️ Data Structure
+This made me realise that comparing brands based only on whether they organise fashion shows might not tell the full story. Their business models and market positions also matter.
 
-The basic flow of the project looked like this:
+### 3. Revenue per store was very different across brands
+
+I also explored revenue per store using the available company revenue and store count figures.
+
+The average annual revenue per store from 2012 to 2023 was:
+
+- Nike: $430M
+- Prada: $78M
+- Tommy Hilfiger: $23M
+
+However, I noticed an important limitation here: the store counts are static company-level figures rather than yearly store counts. This means the comparison is heavily influenced by revenue and should not be treated as a precise measure of individual store performance.
+
+### 4. Not every brand experienced the same level of growth
+
+Across 143 brand-year records, I grouped revenue growth into three categories:
+
+- Strong growth (10% or more): 49 records.
+- Moderate growth (0–10%): 58 records.
+- Decline (below 0%): 36 records.
+
+One thing I found interesting was that strong growth appeared among both brands that organise shows and those that don't.
+
+### 5. A quick look at the retail data
+
+I also explored a separate 2025 boutique dataset containing 2,176 SKUs.
+
+Some of the findings were:
+
+- Average markdown: 12.1%.
+- Average return rate: 14.7%.
+- Uniqlo had the lowest markdown at 8.9%.
+- Gap had the highest markdown at 14.1%.
+
+For product returns, the most common reasons were:
+
+- Changed Mind: 68
+- Size: 60
+- Quality: 55
+
+This gave me another angle to explore beyond company revenue, particularly how pricing and customer returns appear in retail data.
+
+> **One important thing:** These findings show patterns and relationships in the data. They don't prove that organising a runway show causes a brand's revenue to increase or decrease. The growth categories are also based on rules I defined for this analysis.
+
+## The data I worked with
+
+I used three datasets for this project.
+
+| Dataset | Rows | What it contains |
+|---|---:|---|
+| `Fashion_company_data_set` (Kaggle) | 156 | 13 fashion brands covering 2012–2023 |
+| `fashion_boutique_dataset` (Kaggle) | 2,176 | Retail product data at SKU level for 2025 |
+| `fashion_show_benchmarks` (My own dataset) | 13 | Estimated show costs, Media Impact Value (MIV) and wholesale multipliers |
+
+The fashion show benchmark table was created manually using industry estimates. These figures were not independently audited, so I treated them as reference estimates rather than confirmed financial records.
+
+## How I approached the analysis
+
+I used SQL Server for the data preparation and analysis, then Power BI to build the dashboards.
+
+### 1. SQL Server – Data preparation
+
+I started by importing the raw datasets and checking for data quality issues. After cleaning the tables, I created a master table called `fashion_master`.
+
+This table combines the company data with the fashion show benchmarks using a LEFT JOIN. It contains 156 rows.
+
+### 2. SQL Server – Analysis
+
+I created additional fields to help answer the business questions, including:
+
+- Revenue per store.
+- MIV ratio.
+- Estimated wholesale pipeline.
+- Year-over-year revenue growth using the `LAG` window function.
+
+### 3. Power BI – Dashboard development
+
+I used Power BI to create a two-page report.
+
+I worked with DAX measures for the dashboard cards and used a custom blueprint background and JSON theme to organise the report's appearance.
+
+The goal was to make the findings easier to explore rather than just present a collection of numbers.
+
+I also documented the data cleaning process, including the issues I encountered and how I handled them.
+
+You can find it here: [`docs/data_cleaning_log.md`](docs/data_cleaning_log.md).
+
+## How to reproduce this project
+
+If you want to run the project on your own system, these are the steps I followed:
+
+1. Save `Fashion_company_data_set.csv` as a tab-separated file (`.tsv`). This is necessary because the regions column contains commas.
+2. Open `sql/Day05_FashionShowROI.sql` and update the two `BULK INSERT` file paths to match your system.
+3. Use `CODEPAGE = '65001'` and `ROWTERMINATOR = '\n'`, then execute the SQL script from beginning to end.
+4. Open `powerbi/Day05.pbix`, connect it to your SQL Server database and refresh the data.
+5. If you want to use the custom theme, go to View → Themes → Browse and import one of the files in `powerbi/themes/`.
+
+## A few things to keep in mind
+
+While working on this project, I also identified some limitations that are important when interpreting the results.
+
+- **Benchmark estimates:** Show costs, MIV and wholesale multipliers are estimated figures I entered manually. The approximately 4.0x MIV ratio is calculated from these inputs, so it is illustrative rather than a measured return.
+- **Small sample size:** Only five brands organise shows, and just one of them (H&M) is classified as Digital. This means the group averages are based on relatively few brands.
+- **Store counts:** The store counts are static, not yearly figures. Revenue per store should therefore be interpreted carefully.
+- **Different time periods:** The retail dataset covers 2025, while the company revenue data covers 2012–2023. They cannot be directly connected year by year.
+- **Missing benchmarks:** Four of the eight boutique brands don't have benchmark records, so they appear as "Not benchmarked".
+- **Other factors:** Strong growth appears in both groups. Factors such as brand tier, business model and market conditions may also influence performance.
+
+## Project structure
 
 ```text
-companies_raw (156)          boutique_raw (2,176)
-        │                            │
-        ▼                            ▼
-companies_clean              boutique_clean
-        │                            │
-        └──────────────┬─────────────┘
-                       │
-                       ▼
-        fashion_show_benchmarks (13)
-                       │
-                       ▼
-              fashion_master (156)
+sql/
+data/
+powerbi/
+    ├── pbix
+    ├── themes
+    └── blueprint
+docs/
+images/
 ```
 
-I created cleaned versions of the datasets first and then combined the relevant information into a master table for analysis.
+## Final thoughts
 
----
+I started with a simple question: **Do fashion shows make designers more money?**
 
-## 📈 What I Found
+But after comparing the figures, I couldn't find a clear growth advantage for brands that organise runway shows.
 
-After cleaning the data and running my SQL queries, a few results stood out to me.
+I also learned the importance of checking the quality of my data, understanding where my numbers come from and being honest about the limitations of an analysis.
 
-### 1. Runway Luxury wasn't dramatically different from No-Show Athleisure
+One thing I'm taking away from this project is that a dashboard can show interesting numbers, but understanding what those numbers actually mean is what makes the analysis useful.
 
-The Runway Luxury brands had an average YoY growth of **10.30%**, while No-Show Athleisure averaged **10.49%**.
+Another day of learning, asking questions and improving my data analytics skills.
 
-That made me question the idea that simply participating in runway shows automatically means stronger growth.
+## Author
 
----
+**Toluwalase Oyenuga**
 
-### 2. Premium brands showed a different pattern
-
-Runway Premium brands averaged around **2.45% YoY growth**, compared with **3.42%** for No-Show Premium brands in my dataset.
-
-Again, this doesn't prove that runway shows caused lower growth.
-
-It just showed me that the relationship wasn't as straightforward as I initially expected.
-
----
-
-### 3. Prada had a large media value compared with show cost
-
-Based on the benchmark data I used, Prada's runway show cost was estimated at **$3.5M**, while its Media Impact Value was around **$15M**.
-
-That's roughly **4.3x the show cost in media value**.
-
-This made me think about runway shows differently. The value isn't necessarily just about the clothes being sold. There can also be a marketing and brand-awareness component.
-
----
-
-### 4. Lululemon grew without runway shows
-
-Lululemon's 2023 revenue was about **710% higher than its 2012 baseline** in the dataset, despite being classified as a No-Show brand.
-
-This was probably one of the more interesting comparisons for me because it showed that a company can experience significant growth without relying on traditional runway shows.
-
----
-
-### 5. The COVID period made the comparison interesting
-
-The data showed a particularly strong recovery for Runway Luxury brands in 2021, with average growth of around **32.58%**.
-
-However, I don't want to interpret this as proof that runway shows caused the recovery.
-
-There were many other things happening during this period, so I treated this as a pattern worth investigating rather than a causal conclusion.
-
----
-
-### 6. Revenue per store was also interesting
-
-When I calculated revenue per store, there were large differences between brands.
-
-For example, Prada came out at roughly **$88M per store**, while Tommy Hilfiger was around **$27.6M per store** based on the data used in the project.
-
-This made me want to look beyond total revenue and think about how efficiently different brands generate revenue across their store networks.
-
----
-
-## ⚠️ An Important Note About the Analysis
-
-One thing I wanted to be careful about with this project is **causation**.
-
-The analysis can show patterns between runway participation and revenue performance, but it can't tell me that:
-
-> "Fashion shows caused this brand's revenue to increase."
-
-There are many other factors that could affect revenue, including:
-
-- Brand positioning
-- Pricing
-- Number of stores
-- Product strategy
-- Marketing
-- Customer demographics
-- Business model
-- Economic conditions
-
-So classifications such as **"Show Paid Off"** or **"Grew Without Show"** are simply rule-based labels created in my SQL analysis.
-
-They aren't meant to be causal conclusions.
-
----
-
-## 💻 SQL Script Structure
-
-I organised my SQL work into different stages so that the project wasn't just one huge block of queries.
-
-| Phase | What I Did |
-|---|---|
-| 1 | Created the database structure and imported the data |
-| 2 | Created a data dictionary |
-| 3 | Checked for nulls, duplicates, unusual values and inconsistencies |
-| 4 | Cleaned the company and boutique datasets |
-| 5 | Built the `fashion_master` table |
-| 6 | Ran basic exploratory analysis |
-| 7 | Analysed the main business questions |
-| 8 | Used window functions for more advanced analysis |
-| 9 | Created queries for business insights |
-| 10 | Prepared queries for the Power BI dashboard |
-
----
-
-## 📁 Project Files
-
-```text
-Day05_FashionShowROI.sql
-README.md
-```
-
-The SQL file contains the data preparation, cleaning, analysis and reporting queries used for this project.
-
----
-
-## 💭 What I Learned
-
-The biggest thing I took away from this project wasn't a simple answer to whether fashion shows "make money."
-
-It was learning how to take a question that sounds simple, turn it into something I can actually measure, clean messy data, and then be careful about what the results really tell me.
-
-I'm also getting more comfortable with SQL, especially with cleaning data and using window functions for comparisons across brands and years.
-
-This is **Day 5 of 30** — and I'm looking forward to seeing what question I end up investigating next.
-
----
+[LinkedIn](https://www.linkedin.com/in/oyenuga-toluwalase-1751a23a1) · [Portfolio](https://tolu-data-analyst.netlify.app)
