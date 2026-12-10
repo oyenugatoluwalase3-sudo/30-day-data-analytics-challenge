@@ -1,7 +1,7 @@
 # Day 05 — Do Fashion Shows Actually Make Designers Money?
 
 **30-Day Data Analytics Challenge | SQL Server + Power BI**  
-**Author: Toluwalase Adedokun**
+**Author: Oyenuga Toluwalase Elijah**
 
 ---
 
