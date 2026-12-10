@@ -1,0 +1,60 @@
+{
+  "name": "Noir Luxury",
+  "dataColors": [
+    "#C9A84C",
+    "#3498DB",
+    "#95A5A6",
+    "#E67E22",
+    "#2ECC71",
+    "#E74C3C",
+    "#9B59B6",
+    "#1ABC9C"
+  ],
+  "background": "#111111",
+  "foreground": "#F0F0F0",
+  "tableAccent": "#C9A84C",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{
+          "color": { "solid": { "color": "#1A1A1A" } }
+        }],
+        "fontColor": [{
+          "color": { "solid": { "color": "#F0F0F0" } }
+        }],
+        "gridlineColor": [{
+          "color": { "solid": { "color": "#2A2A2A" } }
+        }]
+      }
+    }
+  },
+  "textClasses": {
+    "callout": {
+      "fontSize": 36,
+      "fontFace": "Playfair Display",
+      "color": { "solid": { "color": "#C9A84C" } }
+    },
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Playfair Display",
+      "color": { "solid": { "color": "#F0F0F0" } }
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Montserrat",
+      "color": { "solid": { "color": "#A0A0A0" } }
+    },
+    "label": {
+      "fontSize": 11,
+      "fontFace": "Montserrat",
+      "color": { "solid": { "color": "#A0A0A0" } }
+    }
+  },
+  "good": "#2ECC71",
+  "neutral": "#C9A84C",
+  "bad": "#E74C3C",
+  "maximum": "#2ECC71",
+  "center": "#C9A84C",
+  "minimum": "#E74C3C",
+  "null": "#444444"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Clean Editorial",
+  "dataColors": ["#1A1A2E","#B8860B","#888888","#2980B9","#1A7A4A","#C0392B","#6C3483","#117A65"],
+  "background": "#F7F5F0",
+  "foreground": "#1A1A1A",
+  "tableAccent": "#1A1A2E",
+  "good": "#1A7A4A",
+  "neutral": "#B8860B",
+  "bad": "#C0392B",
+  "maximum": "#1A7A4A",
+  "center": "#B8860B",
+  "minimum": "#C0392B",
+  "null": "#CCCCCC",
+  "textClasses": {
+    "callout": { "fontSize": 36, "fontFace": "Playfair Display", "color": "#1A1A2E" },
+    "title":   { "fontSize": 14, "fontFace": "Playfair Display", "color": "#1A1A2E" },
+    "header":  { "fontSize": 12, "fontFace": "Montserrat", "color": "#444444" },
+    "label":   { "fontSize": 11, "fontFace": "Montserrat", "color": "#666666" }
+  },
+  "visualStyles": {
+    "*": { "*": { "background": [{ "show": false }] } }
+  }
+}
