@@ -213,7 +213,7 @@ I'm still learning, and this was another opportunity to practise turning raw dat
 
 **Author:** Toluwalase
 
-**LinkedIn:** [My LinkedIn](#)  
-**Portfolio:** [My Portfolio](#)
+**LinkedIn:** [My LinkedIn](www.linkedin.com/in/oyenuga-toluwalase-1751a23a1)  
+**Portfolio:** [My Portfolio](https://tolu-data-analyst.netlify.app/)
 
 **Day 06 of 30 – Learning in Public.**
