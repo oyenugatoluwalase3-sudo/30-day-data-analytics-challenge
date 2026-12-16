@@ -1,0 +1,89 @@
+"""
+Extract the 10 DisCo tables from NERC quarterly report PDFs into one raw CSV.
+
+Usage:  pip install pdfplumber
+        python extract_nerc_tables.py        (PDFs in the same folder)
+
+Output: nerc_raw_all.csv  columns: report_label, table_no, pdf_page, disco_raw, c1..c9
+        Expect 12 rows per table per report (11 DisCos + 1 total).
+Values are kept exactly as printed (commas, *, --). Cleaning happens in SQL.
+"""
+import re, csv, os, pdfplumber
+
+REPORTS = {                                  # label -> file (missing files are skipped)
+    "2026Q1": "2026_Q1-Report.pdf",
+    "2026Q2": "2026_Q2_Report.pdf",
+}
+OUT_FILE = "nerc_raw_all.csv"
+
+CAPTIONS = {                                 # stable table_id -> keyword(s) in the caption
+    3:  "energy offtake performance",
+    4:  "energy accounting efficiency by discos",
+    5:  "billing efficiency by discos",
+    6:  ["billing efficiency and energy accounting", "billing efficiency (be) and energy accounting"],
+    7:  "revenue collection performance",
+    8:  "atc&c loss performance",
+    9:  "genco invoice",
+    10: "remittance performances to nbet and mo",
+    15: "metering progress",
+    16: "meter deployment by discos",
+}
+EXPECTED = {3: 6, 4: 6, 5: 6, 6: 6, 7: 6, 8: 6, 9: 2, 10: 8, 15: 3, 16: 3}   # numbers per row
+
+NAMES = r"(Abuja|Benin|Eko|Enugu|Ibadan|Ikeja|Jos|Kaduna|Kano|Port Harcourt|P/Harcourt|PH|Yola|All DisCos|Total)"
+ROW   = re.compile(r"^\s*" + NAMES + r"\b(.*)$")
+NUM   = re.compile(r"-{0,2}\*?\d[\d,]*\.?\d*")
+CAP   = re.compile(r"^\s*Table\s+\d+\s*:", re.I)
+
+def find_table_pages(pages_text):
+    """Find the page of each table by its caption (NERC renumbers tables between reports)."""
+    found = {}
+    for i, txt in enumerate(pages_text):
+        for line in txt.splitlines():
+            if not CAP.match(line) or re.search(r"\.{4,}", line):   # skip the contents page
+                continue
+            low = line.lower()
+            for tid, kw in CAPTIONS.items():
+                kws = kw if isinstance(kw, list) else [kw]
+                if any(k in low for k in kws) and tid not in found:
+                    found[tid] = i
+    return found
+
+all_rows, summary = [], []
+for label, path in REPORTS.items():
+    if not os.path.exists(path):
+        print(f"skip {label}: {path} not found"); continue
+    with pdfplumber.open(path) as pdf:
+        texts = [(p.extract_text() or "") for p in pdf.pages]
+    pages = find_table_pages(texts)
+    for tid in CAPTIONS:
+        if tid not in pages:
+            summary.append((label, tid, "CAPTION NOT FOUND", 0)); continue
+        seen, rows, myto = set(), [], ""
+        for pg in (pages[tid], pages[tid] + 1):          # a table can spill onto the next page
+            if pg >= len(texts): continue
+            for line in texts[pg].splitlines():
+                if tid == 8:                              # Q1 report: national row split over 3 lines
+                    mm = re.search(r"MYTO Level\s+([\d.]+)", line)
+                    if mm: myto = mm.group(1)
+                m = ROW.match(line)
+                if not m: continue
+                name, vals = m.group(1), NUM.findall(m.group(2))
+                if tid == 8 and name == "Total" and len(vals) == 3 and "Total" not in seen:
+                    vals = [myto, vals[0], vals[1], "", "", vals[2]]
+                if len(vals) != EXPECTED[tid] or name in seen:
+                    continue                              # prose lines and repeats are skipped
+                seen.add(name)
+                rows.append([label, tid, pg + 1, name] + vals + [""] * (9 - len(vals)))
+            if len(seen) >= 12: break
+        all_rows += rows
+        summary.append((label, tid, pages[tid] + 1, len(rows)))
+
+with open(OUT_FILE, "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f)
+    w.writerow(["report_label", "table_no", "pdf_page", "disco_raw"] + [f"c{i}" for i in range(1, 10)])
+    w.writerows(all_rows)
+
+for label, tid, pg, n in summary:
+    print(f"{label}  table {tid:>2}  page {pg}  rows {n}" + ("" if n == 12 else "   <-- CHECK (expected 12)"))
+print(len(all_rows), "rows written")   # expect 240
