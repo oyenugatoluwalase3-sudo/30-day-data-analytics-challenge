@@ -1,0 +1,12 @@
+disco_code,disco_short_name,disco_full_name,headquarters_city,country,geopolitical_zone,franchise_states
+AEDC,Abuja DisCo,Abuja Electricity Distribution Plc,Abuja,Nigeria,North Central,"FCT, Kogi, Nasarawa, Niger"
+BEDC,Benin DisCo,Benin Electricity Distribution Plc,Benin City,Nigeria,South South,"Edo, Delta, Ondo, Ekiti"
+EKEDC,Eko DisCo,Eko Electricity Distribution Plc,Lagos,Nigeria,South West,"Lagos (Southern Axis)"
+EEDC,Enugu DisCo,Enugu Electricity Distribution Plc,Enugu,Nigeria,South East,"Enugu, Abia, Anambra, Ebonyi, Imo"
+IBEDC,Ibadan DisCo,Ibadan Electricity Distribution Plc,Ibadan,Nigeria,South West,"Oyo, Ogun, Osun, Kwara"
+IKEDC,Ikeja DisCo,Ikeja Electric Plc,Lagos,Nigeria,South West,"Lagos (Northern/Mainland Axis)"
+JEDC,Jos DisCo,Jos Electricity Distribution Plc,Jos,Nigeria,North Central,"Plateau, Bauchi, Benue, Gombe"
+KAEDCO,Kaduna DisCo,Kaduna Electric Distribution Plc,Kaduna,Nigeria,North West,"Kaduna, Kebbi, Sokoto, Zamfara"
+KEDCO,Kano DisCo,Kano Electricity Distribution Plc,Kano,Nigeria,North West,"Kano, Katsina, Jigawa"
+PHEDC,Port Harcourt DisCo,Port Harcourt Electricity Distribution Plc,Port Harcourt,Nigeria,South South,"Rivers, Akwa Ibom, Bayelsa, Cross River"
+YEDC,Yola DisCo,Yola Electricity Distribution Plc,Yola,Nigeria,North East,"Adamawa, Borno, Taraba, Yobe"
