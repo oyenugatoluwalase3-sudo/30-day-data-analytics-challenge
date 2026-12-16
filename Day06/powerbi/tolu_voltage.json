@@ -1,0 +1,17 @@
+{
+  "name": "Tolu Voltage",
+  "dataColors": ["#0A7BC4", "#0B2A4F", "#4DDBFF", "#F28C28", "#2E9E5B", "#D64545", "#8A9BB0", "#E6FF00"],
+  "foreground": "#0B2A4F", "background": "#FFFFFF", "tableAccent": "#0A7BC4",
+  "good": "#2E9E5B", "neutral": "#F2B705", "bad": "#D64545",
+  "textClasses": {
+    "callout": {"fontSize": 30, "fontFace": "Segoe UI Semibold", "color": "#0B2A4F"},
+    "title":   {"fontSize": 13, "fontFace": "Segoe UI Semibold", "color": "#0B2A4F"},
+    "label":   {"fontSize": 10, "fontFace": "Segoe UI", "color": "#5B6B7C"}
+  },
+  "visualStyles": {"*": {"*": {
+    "title":    [{"fontSize": 13, "fontFamily": "Segoe UI Semibold", "fontColor": {"solid": {"color": "#0B2A4F"}}}],
+    "subTitle": [{"fontSize": 10, "fontColor": {"solid": {"color": "#6B7A8C"}}}],
+    "background": [{"show": false}],
+    "border": [{"show": false}]
+  }}}
+}
